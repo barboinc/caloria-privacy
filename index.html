@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informativa sulla Privacy – Caloria</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fafafa;
+      --fg: #1b1b1f;
+      --muted: #5c5c66;
+      --card: #ffffff;
+      --border: #e3e3e8;
+      --accent: #2e7d32;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121316;
+        --fg: #e5e5ea;
+        --muted: #a1a1aa;
+        --card: #1c1d22;
+        --border: #2c2d34;
+        --accent: #66bb6a;
+      }
+    }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      margin: 0;
+      padding: 2rem 1rem;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    h1 { margin-top: 0; color: var(--accent); }
+    h2 { margin-top: 1.75rem; font-size: 1.2rem; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.5rem; }
+    ul { padding-left: 1.25rem; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Informativa sulla Privacy – Caloria</h1>
+    <p class="meta">Ultimo aggiornamento: 12 dicembre 2026 &bull; Pacchetto: <code>com.matteo.caloria</code></p>
+
+    <p>
+      <strong>Caloria</strong> è un'applicazione per il monitoraggio alimentare e nutrizionale progettata
+      con particolare attenzione alla privacy: tutti i dati principali vengono salvati esclusivamente in locale
+      sul tuo dispositivo.
+    </p>
+
+    <h2>1. Dati raccolti e archiviazione locale</h2>
+    <p>
+      I pasti, gli alimenti personalizzati, gli obiettivi calorici/macronutrienti, il peso e le preferenze
+      dell'app vengono salvati localmente nel database del dispositivo (Room / DataStore). Lo sviluppatore non
+      gestisce alcun server proprietario e non ha accesso ai tuoi dati.
+    </p>
+
+    <h2>2. Fotocamera (<code>CAMERA</code>)</h2>
+    <p>
+      Il permesso fotocamera è facoltativo e viene utilizzato esclusivamente per:
+    </p>
+    <ul>
+      <li>Scansionare i codici a barre dei prodotti alimentari;</li>
+      <li>Riconoscere il testo delle tabelle nutrizionali tramite elaborazione locale sul dispositivo (Google ML Kit).</li>
+    </ul>
+    <p>Nessuna immagine o ripresa video viene salvata o inviata a server esterni.</p>
+
+    <h2>3. Connessione Internet (<code>INTERNET</code>) e Open Food Facts</h2>
+    <p>
+      La connessione di rete viene utilizzata in sicurezza tramite HTTPS per:
+    </p>
+    <ul>
+      <li>Cercare informazioni nutrizionali sui prodotti tramite le API pubbliche di <strong>Open Food Facts</strong> (vengono inviati solo il codice a barre o i termini di ricerca dell'alimento, senza dati personali).</li>
+      <li>Effettuare il backup/ripristino su Google Drive, se attivato dall'utente.</li>
+    </ul>
+
+    <h2>4. Backup opzionale su Google Drive</h2>
+    <p>
+      Puoi scegliere facoltativamente di collegare il tuo account Google per salvare e ripristinare una copia
+      di backup del tuo diario alimentare nella cartella privata dell'app su Google Drive
+      (<code>drive.appdata</code>).
+    </p>
+    <ul>
+      <li>L'app accede esclusivamente ai propri file di backup nella cartella nascosta <code>appDataFolder</code> e non legge altri file del tuo Google Drive.</li>
+      <li>L'indirizzo email/account Google viene utilizzato solo per l'autenticazione OAuth sul dispositivo tramite Google Play Services.</li>
+      <li>Puoi disconnettere l'account o revocare l'accesso in qualsiasi momento dalle impostazioni dell'app o dalle impostazioni del tuo Account Google.</li>
+    </ul>
+
+    <h2>5. Tracciamento, pubblicità e terze parti</h2>
+    <p>
+      Caloria non contiene pubblicità, non utilizza SDK di analisi comportamentale o profilazione e non vende
+      né cede dati personali a terze parti.
+    </p>
+
+    <h2>6. Eliminazione dei dati</h2>
+    <p>
+      Puoi eliminare tutti i dati locali in qualsiasi momento dalle impostazioni dell'app o disinstallando
+      Caloria. Per eliminare eventuali backup su Google Drive, puoi usare la gestione backup nell'app oppure
+      rimuovere i dati dell'app connessa dalle impostazioni del tuo Account Google.
+    </p>
+
+    <h2>7. Contatti</h2>
+    <p>
+      Per domande o richieste relative alla privacy puoi contattare lo sviluppatore all'indirizzo:
+      <a href="mailto:barbohelp@gmail.com">barbohelp@gmail.com</a>.
+    </p>
+
+    <hr>
+
+    <h1>Privacy Policy – Caloria (English)</h1>
+    <p class="meta">Last updated: December 12, 2026 &bull; Package: <code>com.matteo.caloria</code></p>
+
+    <p>
+      <strong>Caloria</strong> is a nutrition and calorie tracking application built with a local-first
+      approach. Your meal logs, custom foods, nutritional goals, and preferences are stored locally on your
+      device. The developer does not operate any backend server and does not collect or sell your personal data.
+    </p>
+    <ul>
+      <li><strong>Camera:</strong> Used solely on-device via Google ML Kit to scan barcodes and nutrition labels. No photos or video frames are stored or uploaded.</li>
+      <li><strong>Internet &amp; Open Food Facts:</strong> Used over HTTPS only to look up food items and barcodes via Open Food Facts (no personal data is sent) and for optional Google Drive backup.</li>
+      <li><strong>Optional Google Drive Backup:</strong> If enabled by you, Caloria uses Google Sign-In and the restricted <code>drive.appdata</code> scope solely to store and restore your backup inside the app's private Drive folder.</li>
+      <li><strong>Data Deletion:</strong> Uninstall the app or clear app data to remove local data, and revoke access or delete app data from your Google Account settings to remove Drive backups.</li>
+      <li><strong>Contact:</strong> <a href="mailto:barbohelp@gmail.com">barbohelp@gmail.com</a></li>
+    </ul>
+  </main>
+</body>
+</html>

@@ -50,63 +50,72 @@
 <body>
   <main>
     <h1>Informativa sulla Privacy – Caloria</h1>
-    <p class="meta">Ultimo aggiornamento: 12 dicembre 2026 &bull; Pacchetto: <code>com.matteo.caloria</code></p>
+    <p class="meta">Ultimo aggiornamento: 19 dicembre 2026 &bull; App Android: <code>com.matteo.caloria</code> &bull; Web App (PWA): <code>Caloria PWA</code></p>
 
     <p>
-      <strong>Caloria</strong> è un'applicazione per il monitoraggio alimentare e nutrizionale progettata
-      con particolare attenzione alla privacy: tutti i dati principali vengono salvati esclusivamente in locale
-      sul tuo dispositivo.
+      <strong>Caloria</strong> (disponibile come app Android e come Progressive Web App) è un'applicazione
+      per il monitoraggio alimentare, nutrizionale e dell'attività fisica progettata con particolare attenzione
+      alla privacy: tutti i dati principali vengono salvati esclusivamente in locale sul tuo dispositivo.
     </p>
 
     <h2>1. Dati raccolti e archiviazione locale</h2>
     <p>
-      I pasti, gli alimenti personalizzati, gli obiettivi calorici/macronutrienti, il peso e le preferenze
-      dell'app vengono salvati localmente nel database del dispositivo (Room / DataStore). Lo sviluppatore non
-      gestisce alcun server proprietario e non ha accesso ai tuoi dati.
-    </p>
-
-    <h2>2. Fotocamera (<code>CAMERA</code>)</h2>
-    <p>
-      Il permesso fotocamera è facoltativo e viene utilizzato esclusivamente per:
+      I pasti, gli alimenti personalizzati, le ricette, le attività, gli obiettivi calorici/macronutrienti,
+      il peso e le preferenze dell'app vengono salvati localmente sul dispositivo:
     </p>
     <ul>
-      <li>Scansionare i codici a barre dei prodotti alimentari;</li>
-      <li>Riconoscere il testo delle tabelle nutrizionali tramite elaborazione locale sul dispositivo (Google ML Kit).</li>
+      <li><strong>Android</strong>: nel database locale dell'app (Room / DataStore).</li>
+      <li><strong>Web App (PWA)</strong>: nell'archiviazione locale del browser (<code>IndexedDB</code>, <code>localStorage</code> e cache offline del Service Worker per il funzionamento senza connessione).</li>
+    </ul>
+    <p>
+      Lo sviluppatore non gestisce alcun server applicativo proprietario e non ha accesso ai tuoi dati.
+    </p>
+
+    <h2>2. Fotocamera (<code>CAMERA</code> / <code>getUserMedia</code>)</h2>
+    <p>
+      L'accesso alla fotocamera è facoltativo e viene utilizzato esclusivamente in locale sul dispositivo per:
+    </p>
+    <ul>
+      <li>Scansionare i codici a barre dei prodotti alimentari (Google ML Kit su Android; <code>BarcodeDetector</code> nativo o <code>zxing-wasm</code> in WebAssembly nella PWA);</li>
+      <li>Riconoscere il testo delle tabelle nutrizionali tramite elaborazione locale sul dispositivo (Google ML Kit su Android; <code>Tesseract.js</code> in WebAssembly nella PWA).</li>
     </ul>
     <p>Nessuna immagine o ripresa video viene salvata o inviata a server esterni.</p>
 
-    <h2>3. Connessione Internet (<code>INTERNET</code>) e Open Food Facts</h2>
+    <h2>3. Connessione Internet e servizi esterni</h2>
     <p>
-      La connessione di rete viene utilizzata in sicurezza tramite HTTPS per:
+      La connessione di rete viene utilizzata in sicurezza tramite HTTPS esclusivamente per:
     </p>
     <ul>
       <li>Cercare informazioni nutrizionali sui prodotti tramite le API pubbliche di <strong>Open Food Facts</strong> (vengono inviati solo il codice a barre o i termini di ricerca dell'alimento, senza dati personali).</li>
-      <li>Effettuare il backup/ripristino su Google Drive, se attivato dall'utente.</li>
+      <li>Scaricare i file linguistici necessari all'OCR locale nella PWA alla prima attivazione della scansione etichette (senza invio di dati personali o immagini).</li>
+      <li>Effettuare il backup/ripristino su Google Drive, solo se attivato dall'utente.</li>
     </ul>
 
     <h2>4. Backup opzionale su Google Drive</h2>
     <p>
       Puoi scegliere facoltativamente di collegare il tuo account Google per salvare e ripristinare una copia
       di backup del tuo diario alimentare nella cartella privata dell'app su Google Drive
-      (<code>drive.appdata</code>).
+      (<code>drive.appdata</code>), compatibile tra app Android e PWA.
     </p>
     <ul>
       <li>L'app accede esclusivamente ai propri file di backup nella cartella nascosta <code>appDataFolder</code> e non legge altri file del tuo Google Drive.</li>
-      <li>L'indirizzo email/account Google viene utilizzato solo per l'autenticazione OAuth sul dispositivo tramite Google Play Services.</li>
+      <li>L'autenticazione OAuth avviene direttamente sul dispositivo tramite Google Play Services (su Android) o Google Identity Services (nella PWA), utilizzando l'account Google solo per autorizzare il backup.</li>
       <li>Puoi disconnettere l'account o revocare l'accesso in qualsiasi momento dalle impostazioni dell'app o dalle impostazioni del tuo Account Google.</li>
     </ul>
 
     <h2>5. Tracciamento, pubblicità e terze parti</h2>
     <p>
-      Caloria non contiene pubblicità, non utilizza SDK di analisi comportamentale o profilazione e non vende
-      né cede dati personali a terze parti.
+      Caloria non contiene pubblicità, non utilizza cookie di profilazione né SDK di analisi comportamentale
+      e non vende né cede dati personali a terze parti.
     </p>
 
     <h2>6. Eliminazione dei dati</h2>
     <p>
-      Puoi eliminare tutti i dati locali in qualsiasi momento dalle impostazioni dell'app o disinstallando
-      Caloria. Per eliminare eventuali backup su Google Drive, puoi usare la gestione backup nell'app oppure
-      rimuovere i dati dell'app connessa dalle impostazioni del tuo Account Google.
+      Puoi eliminare tutti i dati locali in qualsiasi momento dalle impostazioni dell'app, disinstallando
+      Caloria su Android oppure cancellando i dati del sito (<code>IndexedDB</code>, <code>localStorage</code>
+      e cache) dalle impostazioni del browser per la PWA. Per eliminare eventuali backup su Google Drive,
+      puoi usare la gestione backup nell'app oppure rimuovere i dati dell'app connessa dalle impostazioni
+      del tuo Account Google.
     </p>
 
     <h2>7. Contatti</h2>
@@ -118,18 +127,22 @@
     <hr>
 
     <h1>Privacy Policy – Caloria (English)</h1>
-    <p class="meta">Last updated: December 12, 2026 &bull; Package: <code>com.matteo.caloria</code></p>
+    <p class="meta">Last updated: December 19, 2026 &bull; Android Package: <code>com.matteo.caloria</code> &bull; Web App (PWA): <code>Caloria PWA</code></p>
 
     <p>
-      <strong>Caloria</strong> is a nutrition and calorie tracking application built with a local-first
-      approach. Your meal logs, custom foods, nutritional goals, and preferences are stored locally on your
-      device. The developer does not operate any backend server and does not collect or sell your personal data.
+      <strong>Caloria</strong> (available as an Android app and as a Progressive Web App) is a nutrition,
+      calorie, and activity tracking application built with a local-first approach. Your meal logs, custom
+      foods, recipes, activities, weight entries, nutritional goals, and preferences are stored locally on your
+      device (Room / DataStore on Android; browser <code>IndexedDB</code>, <code>localStorage</code>, and
+      Service Worker offline cache in the PWA). The developer does not operate any backend server and does not
+      collect, track, or sell your personal data.
     </p>
     <ul>
-      <li><strong>Camera:</strong> Used solely on-device via Google ML Kit to scan barcodes and nutrition labels. No photos or video frames are stored or uploaded.</li>
-      <li><strong>Internet &amp; Open Food Facts:</strong> Used over HTTPS only to look up food items and barcodes via Open Food Facts (no personal data is sent) and for optional Google Drive backup.</li>
-      <li><strong>Optional Google Drive Backup:</strong> If enabled by you, Caloria uses Google Sign-In and the restricted <code>drive.appdata</code> scope solely to store and restore your backup inside the app's private Drive folder.</li>
-      <li><strong>Data Deletion:</strong> Uninstall the app or clear app data to remove local data, and revoke access or delete app data from your Google Account settings to remove Drive backups.</li>
+      <li><strong>Camera:</strong> Optional and used solely on-device to scan barcodes and nutrition labels (Google ML Kit on Android; native <code>BarcodeDetector</code> / <code>zxing-wasm</code> and <code>Tesseract.js</code> WebAssembly in the PWA). No photos or video frames are stored or uploaded.</li>
+      <li><strong>Internet &amp; Open Food Facts:</strong> Used over HTTPS only to look up food items and barcodes via Open Food Facts (no personal data is sent), to fetch on-device OCR language data on first use in the PWA (without sending images or personal data), and for optional Google Drive backup.</li>
+      <li><strong>Optional Google Drive Backup:</strong> If enabled by you, Caloria uses Google Sign-In / Google Identity Services and the restricted <code>drive.appdata</code> scope solely to store and restore your backup inside the app's private Drive folder, compatible across Android and PWA.</li>
+      <li><strong>No Tracking or Ads:</strong> Caloria contains no ads, no analytics or profiling SDKs, and no tracking cookies.</li>
+      <li><strong>Data Deletion:</strong> Uninstall the Android app, clear app/site data in your browser (for the PWA), or reset data in settings to remove local data; revoke access or delete connected app data from your Google Account settings to remove Drive backups.</li>
       <li><strong>Contact:</strong> <a href="mailto:barbohelp@gmail.com">barbohelp@gmail.com</a></li>
     </ul>
   </main>
